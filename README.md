@@ -4,9 +4,9 @@
 -->
 
 <div align="center">
-  <h1>💊 Eczane Stok ve Reçete Kayıt Sistemi</h1>
+  <h1>Eczane Stok ve Reçete Kayıt Sistemi</h1>
   <p><strong>Dijital Eczane Yönetimi | Yerel Ağda Bağımsız Çalışan Çözüm</strong></p>
-  
+
   <!-- Rozetler (badges) - dinamik olarak güncellenebilir -->
   <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
   <img src="https://img.shields.io/badge/Django-5.x-092E20?logo=django&logoColor=white" alt="Django 5.x">
@@ -20,52 +20,41 @@
 
 ---
 
-## 📌 Proje Hakkında
+## Proje Hakkında
 
 **Eczane Stok ve Reçete Kayıt Sistemi**, manuel ve kağıt tabanlı eczane operasyonlarını dijital ortama taşıyan, **yerel ağda bağımsız (standalone)** çalışan bir yazılımdır. Sistem sayesinde ilaç stokları gerçek zamanlı takip edilir, reçeteler dijital arşivlenir ve eczane personelinin iş yükü azaltılır.
 
-### 🎯 Hedefler
+### Hedefler
 
 - **Veri bütünlüğü** ve gerçek zamanlı stok izleme
 - **Proaktif uyarılar** (kritik stok, miad yaklaşan ürünler)
 - **Role‑Based Access Control** (Eczacı / Kalfa rolleri)
 - **Denetim ve raporlama** (işlem logları, stok hareketleri)
 
-### 🔧 Teknoloji Yığını
+### Teknoloji Yığını
 
 | Katman | Teknoloji | Açıklama |
 |--------|-----------|-----------|
 | **Back‑End** | Python 3.12+, Django 5.x, Django REST Framework | RESTful API, iş mantığı, yetkilendirme |
 | **Front‑End** | React 18, Vite, Bootstrap 5, React Router | Dinamik kullanıcı arayüzü, responsive tasarım |
 | **Veritabanı** | SQLite | Hafif, konfigürsyonsuz, standalone |
-| **Araçlar** | Git (GitFlow), Notion, Postman, pytest | Versiyon kontrol, proje yönetimi, test |
+| **Araçlar** | Git, Postman, pytest | Versiyon kontrol, API testi, unit test |
 
 ---
 
-## 🗺️ 1 Aylık Yol Haritası (Sprint 1 – 4 Hafta)
-
-| Hafta | Odak Alanı | Teslim Edilecekler |
-|-------|------------|---------------------|
-| **1** (30 Mart – 3 Nisan) | Kurulum, Temel Modeller, API | ✅ Repo & GitFlow<br>✅ Django proje iskeleti + SQLite<br>✅ ER diyagramı, migration<br>✅ Token auth (login/logout)<br>✅ Stok ve reçete CRUD API'leri |
-| **2** (6 – 10 Nisan) | Front-End ve RBAC | ✅ React + Vite kurulumu<br>✅ Login sayfası, routing<br>✅ Stok listesi ve form ekranları<br>✅ Eczacı/Kalfa yetkilendirmesi |
-| **3** (13 – 17 Nisan) | Entegrasyon & İş Mantığı | ✅ FE-BE bağlantısı (CORS, token)<br>✅ Stok hareketleri (giriş/çıkış)<br>✅ Kritik stok / miad endpoint'leri<br>✅ Reçete durum güncelleme |
-| **4** (20 – 24 Nisan) | Test, Dokümantasyon, Demo | ✅ Unit test (pytest) ve UI testleri<br>✅ Audit log (işlem kayıtları)<br>✅ Swagger dokümantasyonu<br>✅ Sprint sonu demo & kullanıcı eğitimi |
-
----
-
-## 🚀 Hızlı Kurulum (Geliştirme Ortamı)
+## Hızlı Kurulum (Geliştirme Ortamı)
 
 ### Gereksinimler
 - Git, Python 3.12+, Node.js 18+
 - (Opsiyonel) VS Code veya tercih ettiğiniz IDE
 
-### 1️⃣ Repoyu Klonlayın
+### 1. Repoyu Klonlayın
 ```bash
 git clone https://github.com/MYusufKocyigit-5/eczane-sistemi.git
 cd eczane-sistemi
 ```
 
-### 2️⃣ Back-End (Django)
+### 2. Back-End (Django)
 ```bash
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -80,7 +69,7 @@ python manage.py runserver
 - Swagger: [http://localhost:8000/api/docs/](http://localhost:8000/api/docs/)
 - Admin panel: [http://localhost:8000/admin/](http://localhost:8000/admin/)
 
-### 3️⃣ Front-End (React + Vite)
+### 3. Front-End (React + Vite)
 ```bash
 cd frontend
 npm install
@@ -92,7 +81,7 @@ npm run dev
 
 ---
 
-## 📚 Dokümantasyon
+## Dokümantasyon
 
 - API Referansı (Swagger) – Geliştirme ortamında aktif
 - ER Diyagramı – Veritabanı şeması
@@ -101,11 +90,9 @@ npm run dev
 
 ---
 
-## 🤝 Katkıda Bulunma (Contributing)
+## Katkıda Bulunma (Contributing)
 
-Proje GitFlow dal stratejisini kullanır.
-
-develop dalından yeni bir feature dalı oluşturun:
+Yeni bir feature dalı oluşturun:
 
 ```bash
 git checkout -b feature/kisa-aciklama
@@ -123,10 +110,6 @@ Dalınızı uzak repo'ya gönderin ve Pull Request (PR) açın.
 
 ---
 
-## 📄 Lisans
+## Lisans
 
 Bu proje MIT Lisansı ile lisanslanmıştır – açık kaynak, ticari ve özel kullanıma izin verir.
-
-<div align="center">
-  <sub>🚀 İlk sprint başlangıcı: 30 Mart 2026</sub>
-</div>
