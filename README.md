@@ -4,7 +4,7 @@ Bir eczanenin ilaç stoğunu, son kullanma tarihlerini ve reçetelerini kayda al
 
 ![Panel ekranı](assets/screenshots/dashboard.png)
 
-*Panel ekranları şu an örnek veriyle çalışıyor; giriş ekranı gerçek API'ye bağlı.*
+*Panel ekranları örnek veriyle çalışıyor; giriş ekranı gerçek API'ye bağlı.*
 
 ## Ne yapar
 
@@ -52,7 +52,7 @@ npm run dev
 
 Arayüz http://localhost:5173 adresinde açılır.
 
-## Eksikler
+## Bilinen eksikler
 
 - Panel ekranları henüz API'den veri çekmiyor.
 - Otomatik test yok.
