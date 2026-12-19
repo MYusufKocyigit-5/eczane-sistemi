@@ -1,115 +1,58 @@
-<!--
-  Eczane Stok ve Reçete Kayıt Sistemi - README.md
-  Tüm hakları saklı değildir, açık kaynaktır.
--->
+# Eczane Stok ve Reçete Sistemi
 
-<div align="center">
-  <h1>Eczane Stok ve Reçete Kayıt Sistemi</h1>
-  <p><strong>Dijital Eczane Yönetimi | Yerel Ağda Bağımsız Çalışan Çözüm</strong></p>
+Bir eczanenin ilaç stoğunu, son kullanma tarihlerini ve reçetelerini kayda alan web uygulaması. Dört kişilik ekip projesi; işin büyük kısmını (veri modelleri, sunucu tarafı, yetkiler, arayüz) ben yazdım.
 
-  <!-- Rozetler (badges) - dinamik olarak güncellenebilir -->
-  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12+">
-  <img src="https://img.shields.io/badge/Django-5.x-092E20?logo=django&logoColor=white" alt="Django 5.x">
-  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black" alt="React 18">
-  <img src="https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white" alt="SQLite">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-  <img src="https://img.shields.io/badge/Status-Development-yellow" alt="Status: Development">
-</div>
+![Panel ekranı](assets/screenshots/dashboard.png)
 
-![Dashboard](assets/screenshots/dashboard.png)
+*Panel ekranları şu an örnek veriyle çalışıyor; giriş ekranı gerçek API'ye bağlı.*
 
----
+## Ne yapar
 
-## Proje Hakkında
+- İlaç ve kategori kaydı, stok giriş / çıkış hareketleri.
+- Reçete kaydı ve reçeteye ilaç ekleme.
+- Raporlar: kritik stok, miadı yaklaşan, miadı geçmiş, stok özeti.
+- İki rol: eczacı her şeyi yapar, kalfanın yetkisi sınırlıdır.
+- Her stok hareketi kimin yaptığıyla birlikte kaydedilir.
 
-**Eczane Stok ve Reçete Kayıt Sistemi**, manuel ve kağıt tabanlı eczane operasyonlarını dijital ortama taşıyan, **yerel ağda bağımsız (standalone)** çalışan bir yazılımdır. Sistem sayesinde ilaç stokları gerçek zamanlı takip edilir, reçeteler dijital arşivlenir ve eczane personelinin iş yükü azaltılır.
+## Teknoloji
 
-### Hedefler
+- Sunucu: Python, Django, Django REST Framework, SQLite
+- Arayüz: React, Vite
+- API belgesi: drf-spectacular (Swagger)
 
-- **Veri bütünlüğü** ve gerçek zamanlı stok izleme
-- **Proaktif uyarılar** (kritik stok, miad yaklaşan ürünler)
-- **Role‑Based Access Control** (Eczacı / Kalfa rolleri)
-- **Denetim ve raporlama** (işlem logları, stok hareketleri)
+## Çalıştırma
 
-### Teknoloji Yığını
+Python 3.12 ve Node.js 18 veya üstü gerekir.
 
-| Katman | Teknoloji | Açıklama |
-|--------|-----------|-----------|
-| **Back‑End** | Python 3.12+, Django 5.x, Django REST Framework | RESTful API, iş mantığı, yetkilendirme |
-| **Front‑End** | React 18, Vite, Bootstrap 5, React Router | Dinamik kullanıcı arayüzü, responsive tasarım |
-| **Veritabanı** | SQLite | Hafif, konfigürsyonsuz, standalone |
-| **Araçlar** | Git, Postman, pytest | Versiyon kontrol, API testi, unit test |
+Sunucu:
 
----
-
-## Hızlı Kurulum (Geliştirme Ortamı)
-
-### Gereksinimler
-- Git, Python 3.12+, Node.js 18+
-- (Opsiyonel) VS Code veya tercih ettiğiniz IDE
-
-### 1. Repoyu Klonlayın
-```bash
-git clone https://github.com/MYusufKocyigit-5/eczane-sistemi.git
-cd eczane-sistemi
 ```
-
-### 2. Back-End (Django)
-```bash
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+venv\Scripts\activate          # macOS / Linux: source venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env            # gerekirse SECRET_KEY/DEBUG değerlerini düzenleyin
+copy .env.example .env         # macOS / Linux: cp
 python manage.py migrate
-python manage.py createsuperuser   # admin hesabı oluşturun
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-- API: [http://localhost:8000/api/v1/](http://localhost:8000/api/v1/)
-- Swagger: [http://localhost:8000/api/docs/](http://localhost:8000/api/docs/)
-- Admin panel: [http://localhost:8000/admin/](http://localhost:8000/admin/)
+- API: http://localhost:8000/api/v1/
+- API belgesi: http://localhost:8000/api/docs/
+- Yönetim paneli: http://localhost:8000/admin/
 
-### 3. Front-End (React + Vite)
-```bash
+Roller kullanıcı gruplarıyla çalışır: yönetim panelinde `Eczaci` ve `Kalfa` adlı iki grup açıp kullanıcıları bunlara ekleyin.
+
+Arayüz (ayrı bir terminalde):
+
+```
 cd frontend
 npm install
-cp .env.example .env            # VITE_API_BASE_URL ayarlayın
 npm run dev
 ```
 
-- Uygulama: [http://localhost:3000](http://localhost:3000)
+Arayüz http://localhost:5173 adresinde açılır.
 
----
+## Eksikler
 
-## Dokümantasyon
-
-- API Referansı (Swagger) – Geliştirme ortamında aktif
-- ER Diyagramı – Veritabanı şeması
-- Veritabanı Şema Açıklaması
-- Kurulum Rehberi (Detaylı)
-
----
-
-## Katkıda Bulunma (Contributing)
-
-Yeni bir feature dalı oluşturun:
-
-```bash
-git checkout -b feature/kisa-aciklama
-```
-
-Değişikliklerinizi yapın ve anlamlı commit mesajları yazın:
-
-```
-feat(stock): kritik stok endpoint'i eklendi
-fix(auth): token süre kontrolü düzeltildi
-docs(readme): kurulum adımları güncellendi
-```
-
-Dalınızı uzak repo'ya gönderin ve Pull Request (PR) açın.
-
----
-
-## Lisans
-
-Bu proje MIT Lisansı ile lisanslanmıştır – açık kaynak, ticari ve özel kullanıma izin verir.
+- Panel ekranları henüz API'den veri çekmiyor.
+- Otomatik test yok.
